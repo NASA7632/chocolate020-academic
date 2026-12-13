@@ -1,0 +1,7 @@
+interface:
+  display_name: "CHOCOLATE020 Academic"
+  short_description: "一个技能排版中文理科书籍、目录、单题与多题解析、试卷及答案"
+  default_prompt: "使用 $chocolate020-academic，根据附件内容选择合适的版式并生成 PDF。"
+  brand_color: "#193878"
+policy:
+  allow_implicit_invocation: true

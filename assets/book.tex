@@ -1,0 +1,29 @@
+\input{layout.tex}
+\input{chapters.tex}
+\begin{document}
+\BookContents
+\Chapter[Trigonometry]{1}{三角函数与单位圆}
+\Lesson{第一节 正弦与余弦}
+\head{一．单位圆上的坐标}
+\key{定义}单位圆上角 $\theta$ 的终边与圆交于 $P(x,y)$，则 $x=\cos\theta$，$y=\sin\theta$。
+\Topic{1．特殊角对照}
+\begin{tabular}{@{}p{.4\linewidth}p{.45\linewidth}@{}}
+\textbf{正弦}&\textbf{余弦}\\[3pt]\hline
+\rule{0pt}{19pt}$\sin 30^\circ=\dfrac12$&$\cos 30^\circ=\dfrac{\sqrt3}{2}$\\[9pt]
+$\sin 60^\circ=\dfrac{\sqrt3}{2}$&$\cos 60^\circ=\dfrac12$\\[6pt]
+\end{tabular}
+\Topic{2．图形解释}\par 当 $0<\theta<90^\circ$ 时，过点 $P$ 向横轴作垂线，垂足为 $H$。
+\par\begin{minipage}[c]{.31\linewidth}\centering
+\begin{tikzpicture}[font=\small]
+\draw[->](-.3,0)--(2.6,0)node[right]{$x$};\draw[->](0,-.3)--(0,2.6)node[above]{$y$};
+\draw[ink](2.2,0)arc(0:90:2.2);\draw[ink](0,0)node[below left]{$O$}--(60:2.2)node[above right]{$P$}--(1.1,0)node[below]{$H$};
+\end{tikzpicture}\end{minipage}%
+\begin{minipage}[c]{.69\linewidth}
+\entry{正弦}{\sin\theta=\frac{PH}{OP}}\divider
+\entry{余弦}{\cos\theta=\frac{OH}{OP}}\divider
+\entry{正切}{\tan\theta=\frac{PH}{OH}}
+\end{minipage}\par
+\note 单位圆的半径为 $1$，因此第一象限内的点 $P$ 的横、纵坐标分别等于 $OH$ 和 $PH$。
+\end{document}
+
+

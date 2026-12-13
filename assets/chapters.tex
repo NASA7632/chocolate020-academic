@@ -1,0 +1,46 @@
+\definecolor{bar}{HTML}{D9D5ED}
+\definecolor{deep}{HTML}{071D55}
+\definecolor{bright}{HTML}{5BA8EF}
+\definecolor{midblue}{HTML}{204C98}
+\ExplSyntaxOn
+\NewDocumentCommand{\BlueTitle}{m}{\int_zero:N\l_tmpa_int
+\tl_map_inline:nn{#1}{\int_incr:N\l_tmpa_int
+\textcolor{midblue!\int_eval:n{100*(\l_tmpa_int-1)/\int_max:nn{1}{\tl_count:n{#1}-1}}!deep}{##1}}}
+\ExplSyntaxOff
+\newcommand{\Chapter}[2]{\clearpage\noindent\hspace*{-2pt}%
+\begin{tikzpicture}
+\node[anchor=north west,inner sep=0pt,font=\fontsize{46}{50}\selectfont\bfseries] at (0,0){\textcolor{deep}{C}\textcolor{deep!82!midblue}{H}\textcolor{deep!60!midblue}{A}\textcolor{deep!32!midblue}{P}\textcolor{midblue}{T}\textcolor{midblue!78!bright}{E}\textcolor{midblue!57!bright}{R} \textcolor{bright}{#1}};
+\node[anchor=north west,inner sep=0pt,text width=\dimexpr\linewidth-20pt\relax,align=left,font=\fontsize{28}{34}\selectfont\bfseries](title)at(0,-53pt){\BlueTitle{#2}};
+\draw[bar,line cap=round,line width=7pt](-14pt,7pt)--([xshift=-14pt,yshift=-5pt]title.south west);
+\end{tikzpicture}\par}
+\newcommand{\entry}[2]{\noindent\hspace{4pt}\makebox[.31\linewidth][l]{\textbf{#1}}$\displaystyle #2$\par}
+\newcommand{\divider}{\vskip4pt{\color{ink!40}\hrule height .45pt}\vskip4pt}
+
+\usepackage{needspace}
+\definecolor{tocA}{HTML}{919DBC}\definecolor{tocB}{HTML}{262A4C}
+\fancypagestyle{tocpage}{\fancyhf{}\fancyfoot[C]{\fontsize{10}{12}\selectfont\addfontfeatures{LetterSpace=28}CHOCOLATE020}\fancyfoot[LE,RO]{\large\thepage}}
+\ExplSyntaxOn
+\NewDocumentCommand{\FadeName}{m}{\int_zero:N\l_tmpa_int\tl_map_inline:nn{#1}{\int_incr:N\l_tmpa_int\textcolor{tocB!\int_eval:n{40+60*(\l_tmpa_int-1)/\int_max:nn{1}{\tl_count:n{#1}-1}}!tocA}{##1}}}
+\ExplSyntaxOff
+\newcommand{\LineTOC}[5]{\par\vskip#1pt{#3\lineskiplimit=0pt\lineskip=0pt\noindent\hspace*{#2pt}\parbox[t]{\dimexpr\linewidth-#2pt-36pt\relax}{\raggedright #4}\hfill #5\par}}
+\makeatletter
+\newcommand{\BookContents}{\clearpage\begingroup\pagestyle{tocpage}\parskip=0pt\@starttoc{toc}\clearpage\endgroup}
+\newcommand{\l@unit}[2]{\Needspace{86pt}\LineTOC{0}{0}{\color{tocB}\bfseries\fontsize{18}{21}\selectfont}{\textcolor{tocA}{C}\textcolor{tocA!85!tocB}{H}\textcolor{tocA!70!tocB}{A}\textcolor{tocA!55!tocB}{P}\textcolor{tocA!40!tocB}{T}\textcolor{tocA!30!tocB}{E}\textcolor{tocA!20!tocB}{R} #1}{#2}\nobreak}
+\newcommand{\l@name}[2]{\LineTOC{0}{0}{\color{tocB}\bfseries\fontsize{18}{21}\selectfont}{\FadeName{#1}}{#2}\nobreak}
+\ExplSyntaxOn
+\NewDocumentCommand{\LessonLabel}{m}{\group_begin:\tl_set:Nn\l_tmpa_tl{#1}\regex_replace_once:nnN{\A(第[^节]+节)\s*}{\1\c{enspace}}\l_tmpa_tl\tl_use:N\l_tmpa_tl\group_end:}
+\ExplSyntaxOff
+\newcommand{\l@lesson}[2]{\Needspace{42pt}\LineTOC{7}{0}{\color{tocB}\bfseries\fontsize{12}{14}\selectfont}{\LessonLabel{#1}}{#2}\nobreak}
+\renewcommand{\l@section}[2]{\LineTOC{6}{14}{\bfseries\fontsize{10.5}{13}\selectfont}{#1}{#2}}
+\renewcommand{\l@subsection}[2]{\LineTOC{0}{56}{\color{black!84}\fontsize{9.5}{12.5}\selectfont}{#1}{#2}}
+\newcommand{\l@practice}[2]{\LineTOC{3}{84}{\color{black!64}\bfseries\fontsize{10}{13}\selectfont}{#1}{#2}}
+\makeatother
+\let\oldchapter\Chapter
+\RenewDocumentCommand{\Chapter}{O{}mm}{\oldchapter{#2}{#3}\addcontentsline{toc}{unit}{#2}\if\relax\detokenize{#1}\relax\addcontentsline{toc}{name}{#3}\else\addcontentsline{toc}{name}{#1\enspace #3}\fi}
+\newcommand{\Lesson}[1]{\Needspace{65pt}\sub{\LessonLabel{#1}}\addcontentsline{toc}{lesson}{#1}}
+\let\oldhead\head
+\renewcommand{\head}[1]{\Needspace{55pt}\oldhead{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\Topic}[1]{\Needspace{48pt}\sub{#1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\Practice}{\Needspace{48pt}\sub{QUIK CHECK 练习题}\addcontentsline{toc}{practice}{QUIK CHECK 练习题}}
+
+
