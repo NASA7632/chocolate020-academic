@@ -1,7 +1,5 @@
 interface:
   display_name: "CHOCOLATE020 Academic"
-  short_description: "一个技能排版中文理科书籍、目录、单题与多题解析、试卷及答案"
-  default_prompt: "使用 $chocolate020-academic，根据附件内容选择合适的版式并生成 PDF。"
-  brand_color: "#193878"
-policy:
-  allow_implicit_invocation: true
+  short_description: "统一采用 TutorCat 排版风制作中文理科书稿、试卷和墨滴公众号文章"
+  brand_color: "#344B73"
+  default_prompt: "请使用 $chocolate020-academic 按 TutorCat 排版风排版附件，保留原题号和已标注的思考点，公众号输出 Markdown 与独立 CSS，其他任务输出 PDF。"

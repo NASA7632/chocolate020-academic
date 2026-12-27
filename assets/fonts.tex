@@ -1,0 +1,25 @@
+\IfFontExistsTF{Helvetica Neue}{%
+  \IfFontExistsTF{HelveticaNeue-Bold}{\setmainfont{Helvetica Neue}[BoldFont=HelveticaNeue-Bold]}{\setmainfont{Helvetica Neue}[BoldFont=Helvetica Neue,BoldFeatures={FakeBold=2.4}]\typeout{TC: Helvetica Neue synthetic bold}}%
+}{\setmainfont{Arial}}
+\IfFontExistsTF{Avenir Book}{\newfontfamily\BrandFace{Avenir Book}}{\IfFontExistsTF{Century Gothic}{\newfontfamily\BrandFace{Century Gothic}}{\newfontfamily\BrandFace{Arial}}}
+\InputIfFileExists{fonts-local.tex}{}{}
+\IfFontExistsTF{PingFang SC Regular}{\def\PingFamily{PingFang SC Regular}}{\IfFontExistsTF{PingFang SC}{\def\PingFamily{PingFang SC}}{}}
+\ifdefined\LocalPing\else\ifdefined\PingFamily
+  \IfFontExistsTF{PingFangSC-Semibold}{\setCJKmainfont{\PingFamily}[BoldFont=PingFangSC-Semibold]}{\setCJKmainfont{\PingFamily}[AutoFakeBold=2.2]\typeout{TC: synthetic CJK semibold}}
+  \IfFontExistsTF{PingFangSC-Medium}{\newCJKfontfamily\MediumFace{PingFangSC-Medium}}{\newCJKfontfamily\MediumFace{\PingFamily}[FakeBold=1.1]\typeout{TC: synthetic CJK medium}}
+  \IfFontExistsTF{PingFangSC-Light}{\newCJKfontfamily\LightFace{PingFangSC-Light}}{\newCJKfontfamily\LightFace{\PingFamily}\typeout{TC: regular for light}}
+  \typeout{CHOCOLATE020 CJK: PingFang SC}
+\else\IfFontExistsTF{HarmonyOS Sans SC}{%
+  \setCJKmainfont{HarmonyOS Sans SC}[BoldFont=HarmonyOS Sans SC Bold]
+  \newCJKfontfamily\MediumFace{HarmonyOS Sans SC Medium}
+  \newCJKfontfamily\LightFace{HarmonyOS Sans SC}
+  \typeout{CHOCOLATE020 CJK: HarmonyOS Sans SC}
+}{\IfFontExistsTF{Microsoft YaHei}{%
+  \setCJKmainfont{Microsoft YaHei}\newCJKfontfamily\MediumFace{Microsoft YaHei Bold}
+  \newCJKfontfamily\LightFace{Microsoft YaHei Light}\typeout{CHOCOLATE020 CJK: Microsoft YaHei}
+}{\setCJKmainfont{Noto Sans CJK SC}\newCJKfontfamily\MediumFace{Noto Sans CJK SC Medium}\newCJKfontfamily\LightFace{Noto Sans CJK SC Light}\typeout{CHOCOLATE020 CJK: Noto Sans CJK SC}}}\fi\fi
+\usepackage{unicode-math}
+\IfFontExistsTF{STIX Two Math}{\setmathfont{STIX Two Math}}{\setmathfont{STIXTwoMath-Regular.otf}}
+\setoperatorfont\symup
+\DeclareMathSizes{10}{10}{8}{6}
+\AtBeginDocument{\typeout{CHOCOLATE020 Latin: \fontname\font}{\BrandFace\typeout{CHOCOLATE020 Header: \fontname\font}}}

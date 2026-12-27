@@ -1,0 +1,11 @@
+*.log
+*.aux
+*.toc
+*.out
+*.synctex.gz
+*.xdv
+*.fls
+*.fdb_latexmk
+assets/*.pdf
+
+assets/fonts-local.tex

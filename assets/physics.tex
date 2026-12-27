@@ -1,0 +1,29 @@
+\input{layout.tex}
+\input{chapters.tex}
+\begin{document}
+\Chapter{2}{牛顿运动定律}
+\head{一．斜面上的运动}
+\Topic{1．沿斜面分解重力}
+\key{模型}质量为 $m$ 的物块放在倾角为 $\theta$ 的固定光滑斜面上。物块从静止释放后，沿斜面向下运动。忽略空气阻力。
+\fig{\draw[thick](0,0)--(5.5,0)--(5.5,3.175)--cycle;\draw(.82,0)arc(0:30:.82);\node at(1.1,.27){$\theta$};
+\begin{scope}[shift={(2.75,1.588)},rotate=30]
+\filldraw[fill=black!6](-.53,0)rectangle(.53,.68);\coordinate(P)at(0,.34);
+\draw[->,forceblue,very thick](P)--(0,2.07)node[left,ink]{$F_{\mathrm N}$};
+\draw[densely dashed,gray](P)--(-1,.34)--(-1,-1.392)--(0,-1.392)--cycle;
+\draw[->,forcepink,very thick](P)--(-1,-1.392)node[below,black]{$mg$};
+\node[above left]at(-1,.34){$mg\sin\theta$};\node[right]at(0,-1.392){$mg\cos\theta$};\fill(P)circle(1.2pt);\end{scope}}
+\key{选取坐标轴}取沿斜面向下为 $x$ 轴正方向，垂直斜面向外为 $y$ 轴正方向。物块始终贴着斜面，垂直斜面的加速度为零。由牛顿第二定律得
+\[\begin{aligned}mg\sin\theta&=ma,\\ F_{\mathrm N}-mg\cos\theta&=0.\end{aligned}\]
+\key{结论}沿斜面的加速度 $a=g\sin\theta$，支持力 $F_{\mathrm N}=mg\cos\theta$。
+\Aside{理解}{图中蓝色箭头表示斜面对物块的支持力，粉色箭头表示重力。虚线辅助分解重力，列方程时不能把重力和它的两个分力重复计入。}
+\Topic{2．用极端情形检验结果}
+当 $\theta=0^\circ$ 时，斜面变为水平面，物块的加速度为零，支持力等于重力。随着 $\theta$ 接近 $90^\circ$，加速度趋近于 $g$，支持力趋近于零。
+\key{思考}把同一物块放到更陡的光滑斜面上，从相同的竖直高度滑下，到达底端时的速率会更大吗？
+\key{答案}不会。倾角越大，加速度越大，但滑行的距离也越短。设起点离底端的竖直高度为 $h$，沿斜面的位移大小为 $s$，则
+\[v^2=2as=2g\sin\theta\cdot\frac{h}{\sin\theta}=2gh.\]
+\sep
+\Example{1}一物块从倾角为 $30^\circ$ 的固定光滑斜面上由静止释放，沿斜面滑行 $4.0\,\mathrm{m}$。取 $g=9.8\,\mathrm{m/s^2}$，求这段运动的时间。
+\Analysis
+物块的加速度为 $a=g\sin30^\circ=4.9\,\mathrm{m/s^2}$。由 $s=\dfrac12at^2$ 得
+\[t=\sqrt{\frac{2s}{a}}=\sqrt{\frac{2\times4.0}{4.9}}\,\mathrm s\approx1.3\,\mathrm s.\]
+\end{document}

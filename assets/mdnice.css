@@ -1,0 +1,17 @@
+/* CHOCOLATE020 · 墨滴自定义主题，整份替换旧主题 CSS */
+#nice {color:#222839; background:#fff; font-size:17px; line-height:1.7; font-family:'Times New Roman','PingFang SC','Microsoft YaHei',serif; padding:0 6px;}
+#nice p {margin:15px 0; line-height:1.7; font-size:17px; color:#222839;}
+#nice h1,#nice h2,#nice h3,#nice h4 {font-family:'PingFang SC','Microsoft YaHei',sans-serif; font-weight:600; line-height:1.45; margin:26px 0 12px; padding:0; background:none; color:#344B73;}
+#nice h1 {font-size:22px; border-bottom:2px solid #DCE1F5; padding-bottom:6px;}
+#nice h2 {font-size:20px; border-left:5px solid #6860AB; padding-left:10px;}
+#nice h3,#nice h4 {font-size:18px; color:#514B96;}
+#nice h1 .content,#nice h2 .content,#nice h3 .content {color:inherit; background:none; padding:0;}
+#nice strong {color:#344B73; font-weight:700;}
+#nice em {color:#514B96;}
+#nice blockquote {background:#F5F6FE; color:#263653; margin:18px 0; padding:10px 14px; border:0; border-left:3px solid #8782C3;}
+#nice blockquote p {color:#263653; font-size:17px; margin:5px 0;}
+#nice hr {border:none; height:1px; background:#D5DAEE; margin:24px 0;}
+#nice a {color:#514B96; text-decoration:none; border-bottom:1px solid #B8B5DD;}
+#nice ul,#nice ol {padding-left:1.5em; color:#344B73;}
+#nice li {margin:5px 0;}
+#nice img {max-width:100%; height:auto;}

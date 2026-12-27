@@ -3,6 +3,8 @@
 \begin{document}
 \BookContents
 \Chapter[Trigonometry]{1}{三角函数与单位圆}
+\par{\bfseries\fontsize{12}{16}\selectfont 章节目标 CHAPTER OBJECTIVES\par}
+从单位圆上的点出发，建立角与坐标的对应关系，并用坐标解释三角函数的符号和取值范围。
 \Lesson{第一节 正弦与余弦}
 \head{一．单位圆上的坐标}
 \key{定义}单位圆上角 $\theta$ 的终边与圆交于 $P(x,y)$，则 $x=\cos\theta$，$y=\sin\theta$。
@@ -23,7 +25,16 @@ $\sin 60^\circ=\dfrac{\sqrt3}{2}$&$\cos 60^\circ=\dfrac12$\\[6pt]
 \entry{余弦}{\cos\theta=\frac{OH}{OP}}\divider
 \entry{正切}{\tan\theta=\frac{PH}{OH}}
 \end{minipage}\par
-\note 单位圆的半径为 $1$，因此第一象限内的点 $P$ 的横、纵坐标分别等于 $OH$ 和 $PH$。
+\Aside{理解}{第一象限内，点 $P$ 的横、纵坐标分别等于 $OH$ 和 $PH$。若点移到第二象限，横坐标为负数，而线段长度仍为正数。}
+\Topic{3．同角三角函数的关系}
+\begin{ProofBlock}点 $P$ 在单位圆上，故它的坐标满足 $x^2+y^2=1$。代入 $x=\cos\theta$ 与 $y=\sin\theta$，得
+\[\cos^2\theta+\sin^2\theta=1.\]
+当 $\cos\theta\ne 0$ 时，两边同除以 $\cos^2\theta$，得 $1+\tan^2\theta=\dfrac{1}{\cos^2\theta}$。
+\end{ProofBlock}
+\Example{1}已知 $\theta$ 是第二象限角，且 $\sin\theta=\dfrac35$，求 $\cos\theta$ 和 $\tan\theta$。
+\Analysis
+第二象限内横坐标为负，故
+\[\cos\theta=-\sqrt{1-\sin^2\theta}=-\frac45,\qquad \tan\theta=\frac{\sin\theta}{\cos\theta}=-\frac34.\]
 \end{document}
 
 

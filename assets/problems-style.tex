@@ -1,9 +1,7 @@
 \usepackage{needspace,tcolorbox}
 \tcbuselibrary{breakable,skins}
-\definecolor{sourceblue}{HTML}{22659B}
-\definecolor{wash}{HTML}{EFF7FF}
-\newcommand{\Problem}[1]{\par\addvspace{9pt}\Needspace{64pt}\noindent\if\relax\detokenize{#1}\relax\else{\color{sourceblue}\fontsize{11.5}{17}\selectfont #1}\hspace{.4em}\fi\ignorespaces}
-\newenvironment{Solution}{\par\Needspace{52pt}\begin{tcolorbox}[enhanced,breakable,colback=wash,colframe=wash,frame hidden,boxrule=0pt,arc=0pt,boxsep=0pt,left=8pt,right=8pt,top=7pt,bottom=8pt,before skip=5pt,after skip=6pt]\setlength{\parskip}{5pt}\textcolor{sourceblue}{\fontsize{11.5}{17}\selectfont 解析}\hspace{.5em}\ignorespaces}{\end{tcolorbox}}
+\newcommand{\Problem}[1]{\par\addvspace{9pt}\Needspace{64pt}\noindent\if\relax\detokenize{#1}\relax\else{\color{ink}\fontsize{10.5}{15.5}\selectfont #1}\hspace{.4em}\fi\ignorespaces}
+\newenvironment{Solution}{\par\Needspace{52pt}\begin{tcolorbox}[enhanced,breakable,colback=proofwash,colframe=proofwash,frame hidden,boxrule=0pt,arc=0pt,boxsep=0pt,left=8pt,right=8pt,top=7pt,bottom=8pt,before skip=5pt,after skip=6pt]\setlength{\parskip}{5pt}\textcolor{ink}{\fontsize{10.5}{15.5}\selectfont 解析}\hspace{.5em}\ignorespaces}{\end{tcolorbox}}
 
 
 
